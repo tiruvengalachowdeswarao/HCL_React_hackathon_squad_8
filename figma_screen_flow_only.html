@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>7. Figma Screen Flow</title>
+<style>
+  body { margin: 0; padding: 24px; font: 15px/1.6 "Segoe UI", Arial, sans-serif; background: #f4f7fb; color: #243b53; }
+  main { max-width: 1100px; margin: auto; background: white; border: 1px solid #d9e2ec; border-radius: 14px; padding: 26px; }
+  h2 { margin: 0 0 14px; color: #102a43; font-size: 25px; }
+  .diagram { overflow-x: auto; border: 1px solid #e5edf5; border-radius: 10px; padding: 12px; background: #fff; }
+  .mermaid { min-width: 650px; text-align: center; }
+</style>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+mermaid.initialize({startOnLoad:true,theme:'neutral',securityLevel:'loose',flowchart:{curve:'basis'}});
+</script>
+</head>
+<body>
+<main>
+<section>
+<h2>7. Figma Screen Flow</h2>
+<div class="diagram"><pre class="mermaid">flowchart TD
+  Launch([Launch My Bank]) --> Public[Public Banking Page]
+  Public --> Login[Login / Register]
+  Login --> Valid{Authentication valid?}
+  Valid -->|No| Error[Show error] --> Login
+  Valid -->|Yes| Dashboard[Account Summary Dashboard]
+  Dashboard --> Details[Account Details]
+  Dashboard --> Beneficiaries[Beneficiary Management]
+  Dashboard --> Profile[Profile Management]
+  Dashboard --> Transfer[Fund Transfer]
+  Details --> Balance[View balance]
+  Beneficiaries --> List[Beneficiary list]
+  List --> Add[Add beneficiary]
+  List --> Edit[Edit beneficiary]
+  List --> Delete[Delete beneficiary]
+  Transfer --> Source[Select source account]
+  Source --> Recipient[Select beneficiary]
+  Recipient --> Amount[Amount and remarks]
+  Amount --> Review[Review transfer]
+  Review --> OTP[Request and enter OTP]
+  OTP --> OTPValid{OTP valid?}
+  OTPValid -->|No| OTPError[Show OTP error] --> OTP
+  OTPValid -->|Yes| Success{Transfer succeeds?}
+  Success -->|No| Failure[Failure / safe retry]
+  Success -->|Yes| Receipt[Success screen / receipt]
+  Receipt --> Updated[Updated account balance] --> Dashboard</pre></div>
+</section>
+</main>
+</body>
+</html>
